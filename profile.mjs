@@ -4,9 +4,9 @@ const c={
   "name": "Tạ Thành Phát",
   "accounts": ["tfatne204", "xbossPhat"],
   "role": "Full-stack Developer",
-  "focus": "SAP Intern  /  ERP Developer",
+  "focus": "ERP  /  SAP + Odoo 17",
   "about": [
-    ["SAP", "I’m currently an intern working with SAP."],
+    ["SAP", "My current focus is SAP ERP."],
     ["Odoo 17", "I fixed accounting and invoicing issues with Python and PostgreSQL."],
     ["Full-stack", "I build web and mobile apps, from user interfaces to REST APIs."]
   ],
@@ -203,10 +203,10 @@ for(const mode of ['dark','light']){
 }
 function picture(id,url){
  const path='profile/cards/'+id
- const img='<picture><source media="(prefers-color-scheme: dark)" srcset="'+path+'-dark.svg"><img width="'+(url?'49%':'100%')+'" alt="'+esc(alt[id])+'" src="'+path+'-light.svg"></picture>'
+ const img='<picture><source media="(prefers-color-scheme: dark)" srcset="'+path+'-dark.svg?v=2"><img width="'+(url?'49%':'100%')+'" alt="'+esc(alt[id])+'" src="'+path+'-light.svg?v=2"></picture>'
  return url?'<a href="https://github.com/'+url+'">'+img+'</a>':img
 }
 const pair=(id,urls)=>'<p align="center">'+urls.map((link,i)=>picture(id+i,link)).join(' ')+'</p>'
-const readme=[picture('intro'),'<p align="center"><strong>I’m Tạ Thành Phát, a full-stack developer and SAP intern.</strong><br>I work with SAP and Odoo 17. Both GitHub accounts below are mine.</p>',pair('account',c.accounts),picture('about'),picture('stack'),'### Selected projects',pair('project',c.projects.map(p=>p.path)),'### GitHub activity',picture('activity'),picture('push')].join('\n\n')
+const readme=[picture('intro'),'<p align="center"><strong>I’m Tạ Thành Phát, a full-stack developer focused on ERP.</strong><br>I work with SAP and Odoo 17. Both GitHub accounts below are mine.</p>',pair('account',c.accounts),picture('about'),picture('stack'),'### Selected projects',pair('project',c.projects.map(p=>p.path)),'### GitHub activity',picture('activity'),picture('push')].join('\n\n')
 writeFileSync('README.md',readme+'\n')
 writeFileSync('profile/FONT-LICENSE',readFileSync('node_modules/@fontsource/jetbrains-mono/LICENSE'))
