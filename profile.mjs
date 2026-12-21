@@ -114,7 +114,7 @@ for(const user of accounts){
 mkdirSync('profile/cards',{recursive:true})
 const font=['latin','vietnamese'].map(set=>'@font-face{font-family:'+set+';src:url(data:font/woff2;base64,'+readFileSync('node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-'+set+'-600-normal.woff2').toString('base64')+') format("woff2")}').join('')
 const css=font+'text{font-family:latin,vietnamese,monospace}'+
- '@keyframes build{0%,99%,100%{opacity:.12;transform:scale(.45)}6%,92%{opacity:1;transform:scale(1)}}'+
+ '@keyframes build{0%,99%,100%{opacity:.12;transform:scaleY(.65)}6%,92%{opacity:1;transform:scale(1)}}'+
  '@media(prefers-reduced-motion:no-preference){.b{transform-box:fill-box;transform-origin:center;animation:build 12s ease-in-out infinite both;animation-delay:var(--d)}}'
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const pop=(ms,s)=>'<g class="b" style="--d:'+ms+'ms">'+s+'</g>'
@@ -153,14 +153,14 @@ for(const mode of ['dark','light']){
    header+=pop(280+x*42,col)
  }
  header+=txt(504,358,49,c.role)+txt(506,413,33,c.focus,accent)
- card('intro',1280,474,c.name+' | '+c.role+' | '+c.focus,header)
+ card('header',1280,474,c.name+' | '+c.role+' | '+c.focus,header)
  c.accounts.forEach((u,i)=>card('account'+i,630,112,'GitHub @'+u,pop(120,logo('Github',38,30,52,ink))+txt(118,70,39,'@'+u)+arrow(558,42)))
  let about=txt(45,60,25,'$ git log --oneline',muted)+txt(1232,60,23,'HEAD → main',accent,'end')+box(57,111,4,150,edge,1)
  c.about.forEach(([topic,detail],i)=>{
   const y=125+i*72
   about+=pop(i*240,px(48,y-20,22,i?heat[2]:accent)+txt(94,y,27,topic,accent)+txt(303,y,23,detail))
  })
- card('about',1280,311,c.about.map(line=>line.join(' — ')).join(' '),about)
+ card('experience',1280,311,c.about.map(line=>line.join(' — ')).join(' '),about)
  let stack=''
  c.stack.forEach(([label,id],i)=>{
   const x=30+154*i
@@ -189,7 +189,7 @@ for(const mode of ['dark','light']){
    })
    body+=txt(43,top+45,32,'@'+user)+txt(1232,top+45,26,summary,accent,'end')
    body+=txt(1232,top+111,24,repos+' public repo'+(repos===1?'':'s'),ink,'end')+txt(1232,top+161,22,'Best streak  '+best+'d',muted,'end')
-   summaries.push('@'+user+' — '+summary+', '+repos+' public repositories.')
+   summaries.push('@'+user+' — '+summary+', '+repos+' public '+(repos===1?'repository.':'repositories.'))
   })
   const dates=data[0].days
   body+=box(43,244,1194,2,edge)+txt(43,504,20,dates[0].date+'  /  '+dates.at(-1).date,muted)+txt(1232,504,20,'Repo counts exclude forks and profile repos',muted,'end')
@@ -207,6 +207,6 @@ function picture(id,url){
  return url?'<a href="https://github.com/'+url+'">'+img+'</a>':img
 }
 const pair=(id,urls)=>'<p align="center">'+urls.map((link,i)=>picture(id+i,link)).join(' ')+'</p>'
-const readme=[picture('intro'),'<p align="center"><strong>I’m Tạ Thành Phát, a full-stack developer focused on ERP.</strong><br>I work with SAP and Odoo 17. Both GitHub accounts below are mine.</p>',pair('account',c.accounts),picture('about'),picture('stack'),'### Selected projects',pair('project',c.projects.map(p=>p.path)),'### GitHub activity',picture('activity'),picture('push')].join('\n\n')
+const readme=[picture('header'),'<p align="center"><strong>I’m Tạ Thành Phát, a full-stack developer focused on ERP.</strong><br>I work with SAP and Odoo 17. Both GitHub accounts below are mine.</p>',pair('account',c.accounts),picture('experience'),picture('stack'),'### Selected projects',pair('project',c.projects.map(p=>p.path)),'### GitHub activity',picture('activity'),picture('push')].join('\n\n')
 writeFileSync('README.md',readme+'\n')
 writeFileSync('profile/FONT-LICENSE',readFileSync('node_modules/@fontsource/jetbrains-mono/LICENSE'))
