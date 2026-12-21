@@ -1,10 +1,10 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/intro-dark.svg?v=2"><img width="100%" alt="Tạ Thành Phát | Full-stack Developer | ERP  /  SAP + Odoo 17" src="profile/cards/intro-light.svg?v=2"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=2"><img width="100%" alt="Tạ Thành Phát | Full-stack Developer | ERP  /  SAP + Odoo 17" src="profile/cards/header-light.svg?v=2"></picture>
 
 <p align="center"><strong>I’m Tạ Thành Phát, a full-stack developer focused on ERP.</strong><br>I work with SAP and Odoo 17. Both GitHub accounts below are mine.</p>
 
 <p align="center"><a href="https://github.com/tfatne204"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/account0-dark.svg?v=2"><img width="49%" alt="GitHub @tfatne204" src="profile/cards/account0-light.svg?v=2"></picture></a> <a href="https://github.com/xbossPhat"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/account1-dark.svg?v=2"><img width="49%" alt="GitHub @xbossPhat" src="profile/cards/account1-light.svg?v=2"></picture></a></p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg?v=2"><img width="100%" alt="SAP — My current focus is SAP ERP. Odoo 17 — I fixed accounting and invoicing issues with Python and PostgreSQL. Full-stack — I build web and mobile apps, from user interfaces to REST APIs." src="profile/cards/about-light.svg?v=2"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/experience-dark.svg?v=2"><img width="100%" alt="SAP — My current focus is SAP ERP. Odoo 17 — I fixed accounting and invoicing issues with Python and PostgreSQL. Full-stack — I build web and mobile apps, from user interfaces to REST APIs." src="profile/cards/experience-light.svg?v=2"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=2"><img width="100%" alt="SAP, Odoo, Python, .NET, JavaScript, Flutter, Go, PostgreSQL" src="profile/cards/stack-light.svg?v=2"></picture>
 
