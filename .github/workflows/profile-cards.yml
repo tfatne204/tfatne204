@@ -1,0 +1,36 @@
+name: Profile cards
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 22 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'profile.mjs'
+      - '.github/workflows/profile-cards.yml'
+permissions:
+  contents: write
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts --no-save simple-icons@16.41.0 @fontsource/jetbrains-mono@5.3.1
+      - run: node profile.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish changed cards
+        run: |
+          git add profile/cards/*.svg profile/FONT-LICENSE README.md
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh profile cards"
+          git push
